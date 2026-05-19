@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Sistema de Perguntas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-gradient-to-r from-red-600 to-red-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold">🔴 Admin Dashboard</h1>
+                <p class="text-red-200 text-sm">Gestão do Sistema de Perguntas</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="/home" class="hover:bg-red-700 px-4 py-2 rounded transition">
+                    🏠 Voltar
+                </a>
+                <a href="/logout" class="bg-red-900 hover:bg-red-950 px-4 py-2 rounded transition">
+                    Sair
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Cards de Estatísticas -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+            <!-- Usuários -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-semibold">Total de Usuários</p>
+                        <p class="text-4xl font-bold text-blue-600" th:text="${totalUsuarios}"></p>
+                    </div>
+                    <div class="text-5xl">👥</div>
+                </div>
+            </div>
+            
+            <!-- Corridas -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-semibold">Total de Corridas</p>
+                        <p class="text-4xl font-bold text-green-600" th:text="${totalCorridas}"></p>
+                    </div>
+                    <div class="text-5xl">🏃</div>
+                </div>
+            </div>
+            
+            <!-- Perguntas -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-semibold">Total de Perguntas</p>
+                        <p class="text-4xl font-bold text-purple-600" th:text="${totalPerguntas}"></p>
+                    </div>
+                    <div class="text-5xl">❓</div>
+                </div>
+            </div>
+            
+            <!-- Usuários Ativos -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-semibold">Usuários Ativos</p>
+                        <p class="text-4xl font-bold text-orange-600" th:text="${usuariosAtivos}"></p>
+                    </div>
+                    <div class="text-5xl">⚡</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu de Navegação -->
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">📋 Gerenciamento</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <a href="/admin/dashboard/usuarios" class="bg-blue-100 hover:bg-blue-200 border-2 border-blue-300 rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">👥</div>
+                    <h3 class="font-bold text-gray-800">Usuários</h3>
+                    <p class="text-sm text-gray-600">Listar e gerenciar usuários</p>
+                </a>
+                
+                <a href="/admin/dashboard/perguntas" class="bg-purple-100 hover:bg-purple-200 border-2 border-purple-300 rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">❓</div>
+                    <h3 class="font-bold text-gray-800">Perguntas</h3>
+                    <p class="text-sm text-gray-600">Criar e editar perguntas</p>
+                </a>
+                
+                <a href="/admin/corridas" class="bg-green-100 hover:bg-green-200 border-2 border-green-300 rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">🏃</div>
+                    <h3 class="font-bold text-gray-800">Corridas</h3>
+                    <p class="text-sm text-gray-600">Gerenciar corridas</p>
+                </a>
+                
+                <a href="/admin/dashboard/relatorios" class="bg-yellow-100 hover:bg-yellow-200 border-2 border-yellow-300 rounded-lg p-4 text-center transition">
+                    <div class="text-3xl mb-2">📊</div>
+                    <h3 class="font-bold text-gray-800">Relatórios</h3>
+                    <p class="text-sm text-gray-600">Análise de desempenho</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- Info do Sistema -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded">
+            <h3 class="text-lg font-bold text-blue-800 mb-2">ℹ️ Informações do Sistema</h3>
+            <ul class="text-blue-700 space-y-1">
+                <li>✓ Todos os usuários têm acesso ao sistema de corridas</li>
+                <li>✓ Resultados são salvos automaticamente após cada corrida</li>
+                <li>✓ Ranking é atualizado em tempo real</li>
+                <li>✓ Apenas admin pode gerenciar perguntas e corridas</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

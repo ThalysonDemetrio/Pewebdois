@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Pergunta - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-gradient-to-r from-red-600 to-red-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">➕ Nova Pergunta</h1>
+            <a href="/logout" class="bg-red-900 hover:bg-red-950 px-4 py-2 rounded transition">
+                Sair
+            </a>
+        </div>
+    </nav>
+
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Info -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded">
+            <p class="text-blue-800"><strong>Corrida:</strong> <span th:text="${corrida.titulo}"></span></p>
+            <p class="text-blue-800 text-sm">Total de perguntas na corrida: <strong th:text="${corrida.totalPerguntas}"></strong></p>
+        </div>
+
+        <!-- Formulário -->
+        <div class="bg-white rounded-lg shadow p-8">
+            <form method="post" action="/admin/dashboard/perguntas/salvar" class="space-y-6">
+                <input type="hidden" name="corridaId" th:value="${corrida.id}">
+                
+                <!-- Ordem -->
+                <div>
+                    <label for="ordem" class="block text-sm font-bold text-gray-700 mb-2">Ordem da Pergunta *</label>
+                    <input type="number" id="ordem" name="ordem" min="1" required
+                           class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-500">
+                </div>
+                
+                <!-- Enunciado -->
+                <div>
+                    <label for="enunciado" class="block text-sm font-bold text-gray-700 mb-2">Enunciado *</label>
+                    <textarea id="enunciado" name="enunciado" rows="4" required
+                              class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-500"
+                              placeholder="Digite o enunciado da pergunta..."></textarea>
+                </div>
+                
+                <!-- Opções -->
+                <div class="border-t pt-6">
+                    <h3 class="text-lg font-bold text-gray-800 mb-4">Opções de Resposta</h3>
+                    
+                    <div>
+                        <label for="opcaoA" class="block text-sm font-bold text-blue-600 mb-2">Opção A *</label>
+                        <input type="text" id="opcaoA" name="opcaoA" required
+                               class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-500"
+                               placeholder="Digite a opção A...">
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label for="opcaoB" class="block text-sm font-bold text-green-600 mb-2">Opção B *</label>
+                        <input type="text" id="opcaoB" name="opcaoB" required
+                               class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-green-500"
+                               placeholder="Digite a opção B...">
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label for="opcaoC" class="block text-sm font-bold text-yellow-600 mb-2">Opção C *</label>
+                        <input type="text" id="opcaoC" name="opcaoC" required
+                               class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-yellow-500"
+                               placeholder="Digite a opção C...">
+                    </div>
+                    
+                    <div class="mt-4">
+                        <label for="opcaoD" class="block text-sm font-bold text-red-600 mb-2">Opção D *</label>
+                        <input type="text" id="opcaoD" name="opcaoD" required
+                               class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-red-500"
+                               placeholder="Digite a opção D...">
+                    </div>
+                </div>
+                
+                <!-- Resposta Correta -->
+                <div class="border-t pt-6">
+                    <label for="respostaCorreta" class="block text-sm font-bold text-gray-700 mb-2">Resposta Correta *</label>
+                    <select id="respostaCorreta" name="respostaCorreta" required
+                            class="w-full border border-gray-300 rounded px-4 py-2 focus:outline-none focus:border-blue-500">
+                        <option value="">-- Selecione --</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                    </select>
+                </div>
+                
+                <!-- Botões -->
+                <div class="flex gap-4 pt-6 border-t">
+                    <button type="submit" class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 rounded transition">
+                        ✓ Salvar Pergunta
+                    </button>
+                    <a th:href="@{/admin/dashboard/perguntas(corridaId=${corrida.id})}" 
+                       class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 rounded transition text-center">
+                        ✕ Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

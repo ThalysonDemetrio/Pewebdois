@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Histórico - Sistema de Perguntas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-blue-600">
+                    <a href="/home">🏁 Sistema de Corridas</a>
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="/ranking/global" class="text-blue-600 hover:text-blue-800 font-semibold">
+                    🏆 Ranking
+                </a>
+                <a href="/corridas" class="text-gray-600 hover:text-blue-600 font-semibold">
+                    🏃 Corridas
+                </a>
+                <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                    Sair
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Cabeçalho com Estatísticas -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">📊 Meu Histórico</h1>
+            <p class="text-gray-600 text-lg mb-6">Olá, <strong>[[${nomeUsuario}]]</strong>!</p>
+            
+            <!-- Cards de Estatísticas -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-blue-100 rounded-lg p-4 text-center">
+                    <p class="text-gray-600 text-sm mb-1">Total de Tentativas</p>
+                    <p class="text-3xl font-bold text-blue-600">[[${totalTentativas}]]</p>
+                </div>
+                <div class="bg-green-100 rounded-lg p-4 text-center">
+                    <p class="text-gray-600 text-sm mb-1">Tentativas Passadas</p>
+                    <p class="text-3xl font-bold text-green-600">[[${tentativasPassadas}]]</p>
+                </div>
+                <div class="bg-purple-100 rounded-lg p-4 text-center">
+                    <p class="text-gray-600 text-sm mb-1">Taxa de Aprovação</p>
+                    <p class="text-3xl font-bold text-purple-600">[[${taxaAprovacao}]]%</p>
+                </div>
+                <div class="bg-yellow-100 rounded-lg p-4 text-center">
+                    <p class="text-gray-600 text-sm mb-1">Pontos Totais</p>
+                    <p class="text-3xl font-bold text-yellow-600">[[${pontosTotal}]]</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sem resultados -->
+        <div th:if="${#lists.isEmpty(historico)}" class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded mb-8">
+            <p class="text-yellow-800">
+                Você ainda não completou nenhuma corrida. <a href="/corridas" class="font-bold text-yellow-900 hover:underline">Comece agora!</a>
+            </p>
+        </div>
+
+        <!-- Tabela de Histórico -->
+        <div th:unless="${#lists.isEmpty(historico)}" class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                    <tr>
+                        <th class="px-6 py-4 text-left font-bold">Corrida</th>
+                        <th class="px-6 py-4 text-center font-bold">Pontuação</th>
+                        <th class="px-6 py-4 text-center font-bold">Acertos</th>
+                        <th class="px-6 py-4 text-center font-bold">Tempo</th>
+                        <th class="px-6 py-4 text-center font-bold">Status</th>
+                        <th class="px-6 py-4 text-center font-bold">Ver Detalhes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="resultado : ${historico}" class="hover:bg-gray-50 border-b">
+                        <td class="px-6 py-4 font-semibold text-gray-800" th:text="${resultado.corrida.titulo}"></td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-bold" th:text="${resultado.pontuacao}"></span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="text-gray-700" th:text="${resultado.perguntasRespondidas} + ' / ' + ${resultado.totalPerguntas}"></span>
+                            <br>
+                            <span class="text-sm text-gray-500" th:text="'(' + ${resultado.percentualAcerto} + '%)'"></span>
+                        </td>
+                        <td class="px-6 py-4 text-center text-gray-600" th:text="${resultado.tempoDispendido} + 's'"></td>
+                        <td class="px-6 py-4 text-center">
+                            <span th:if="${resultado.passou}" class="text-green-600 font-bold">✅ Passou</span>
+                            <span th:unless="${resultado.passou}" class="text-red-600 font-bold">❌ Falhou</span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <a th:href="@{/ranking/corrida/{id}/meu-historico(id=${resultado.corrida.id})}" 
+                               class="text-blue-600 hover:text-blue-800 font-semibold">
+                                Ver Mais →
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Botões de Navegação -->
+        <div class="mt-8 flex gap-4">
+            <a href="/corridas" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                🏃 Voltar às Corridas
+            </a>
+            <a href="/ranking/global" class="bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                🏆 Ranking Global
+            </a>
+            <a href="/home" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                🏠 Home
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes da Corrida - Sistema de Perguntas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-blue-600">
+                    <a href="/home">Sistema de Perguntas</a>
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700" th:text="'Bem-vindo, ' + ${session.name}"></span>
+                <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                    Sair
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex text-gray-600">
+                <a href="/home" class="hover:text-blue-600">Home</a>
+                <span class="mx-2">/</span>
+                <a href="/corridas" class="hover:text-blue-600">Corridas</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-800 font-semibold" th:text="${corrida.titulo}"></span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Card Principal -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <!-- Cabeçalho do Card -->
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 p-8 text-white">
+                <h1 class="text-4xl font-bold mb-2" th:text="${corrida.titulo}"></h1>
+                <div class="flex items-center space-x-4 text-blue-100">
+                    <span th:if="${corrida.ativa}" class="px-3 py-1 bg-green-500 rounded-full text-sm font-semibold">
+                        ✓ Ativa
+                    </span>
+                    <span th:unless="${corrida.ativa}" class="px-3 py-1 bg-red-500 rounded-full text-sm font-semibold">
+                        ✗ Inativa
+                    </span>
+                    <span class="text-sm">
+                        Criada em: <span th:text="${#temporals.format(corrida.criadaEm, 'dd/MM/yyyy HH:mm')}"></span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Conteúdo -->
+            <div class="p-8">
+                <!-- Descrição -->
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">📝 Descrição</h2>
+                    <p class="text-gray-700 leading-relaxed text-lg" th:text="${corrida.descricao}"></p>
+                </div>
+
+                <!-- Informações da Corrida -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-6 mb-8 bg-gray-50 p-6 rounded-lg">
+                    <div class="text-center">
+                        <p class="text-gray-600 text-sm mb-2">Total de Perguntas</p>
+                        <p class="text-4xl font-bold text-blue-600" th:text="${corrida.totalPerguntas}"></p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-gray-600 text-sm mb-2">Tempo Limite</p>
+                        <p class="text-4xl font-bold text-green-600">
+                            <span th:text="${corrida.tempoLimite / 60}"></span><span class="text-lg">m</span>
+                        </p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-gray-600 text-sm mb-2">Tempo por Pergunta (aprox)</p>
+                        <p class="text-4xl font-bold text-purple-600">
+                            <span th:text="${corrida.tempoLimite / corrida.totalPerguntas}"></span><span class="text-lg">s</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Alertas/Info -->
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 rounded">
+                    <p class="text-blue-800">
+                        <strong>ℹ️ Dica:</strong> Cada pergunta terá aproximadamente 
+                        <span th:text="${corrida.tempoLimite / corrida.totalPerguntas}"></span> segundos. 
+                        Esteja preparado para responder rapidamente!
+                    </p>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a th:href="@{/corrida/jogar/{id}(id=${corrida.id})}" 
+                       class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-center transition transform hover:scale-105">
+                        🚀 Iniciar Corrida
+                    </a>
+                    <a th:href="@{/ranking/corrida/{id}(id=${corrida.id})}" 
+                       class="flex-1 bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-3 px-6 rounded-lg text-center transition">
+                        🏆 Ver Ranking
+                    </a>
+                    <a href="/corridas" 
+                       class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg text-center transition">
+                        ← Voltar para Lista
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card de Informações Adicionais -->
+        <div class="mt-8 bg-white rounded-lg shadow-md p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">❓ Como Funciona?</h3>
+            <ul class="space-y-2 text-gray-700">
+                <li class="flex items-start">
+                    <span class="text-green-500 font-bold mr-3">✓</span>
+                    <span>Você iniciará uma corrida com <span th:text="${corrida.totalPerguntas}"></span> perguntas</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-green-500 font-bold mr-3">✓</span>
+                    <span>Terá <span th:text="${corrida.tempoLimite}"></span> segundos no total</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-green-500 font-bold mr-3">✓</span>
+                    <span>Responda todas as perguntas para completar a corrida</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-green-500 font-bold mr-3">✓</span>
+                    <span>Sua pontuação será registrada no ranking</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12 py-6">
+        <div class="max-w-7xl mx-auto text-center text-gray-600">
+            <p>&copy; 2026 Sistema de Perguntas - IFPB. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

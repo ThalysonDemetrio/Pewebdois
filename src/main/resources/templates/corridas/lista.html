@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corridas - Sistema de Perguntas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-blue-600">
+                    <a href="/home">Sistema de Perguntas</a>
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700" th:text="'Bem-vindo, ' + ${session.name}"></span>
+                <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                    Sair
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Cabeçalho -->
+        <div class="mb-8">
+            <h2 class="text-4xl font-bold text-gray-800 mb-2">🏃 Corridas Disponíveis</h2>
+            <p class="text-gray-600">Escolha uma corrida e teste seus conhecimentos!</p>
+        </div>
+
+        <!-- Sem corridas -->
+        <div th:if="${#lists.isEmpty(corridas)}" class="bg-yellow-50 border border-yellow-200 rounded-lg p-8 text-center">
+            <p class="text-yellow-800 text-lg">📭 Nenhuma corrida disponível no momento.</p>
+        </div>
+
+        <!-- Grid de Corridas -->
+        <div th:unless="${#lists.isEmpty(corridas)}" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div th:each="corrida : ${corridas}" class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition transform hover:scale-105">
+                <!-- Cabeçalho do Card -->
+                <div class="flex items-start justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-800" th:text="${corrida.titulo}"></h3>
+                        <p class="text-sm text-gray-500 mt-1">
+                            Criada em: <span th:text="${#temporals.format(corrida.criadaEm, 'dd/MM/yyyy')}"></span>
+                        </p>
+                    </div>
+                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">
+                        ✓ Ativa
+                    </span>
+                </div>
+
+                <!-- Descrição -->
+                <p class="text-gray-600 mb-4 line-clamp-3" th:text="${corrida.descricao}"></p>
+
+                <!-- Info da Corrida -->
+                <div class="grid grid-cols-2 gap-4 mb-6 bg-blue-50 p-4 rounded-lg">
+                    <div>
+                        <p class="text-sm text-gray-600">Perguntas</p>
+                        <p class="text-2xl font-bold text-blue-600" th:text="${corrida.totalPerguntas}"></p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600">Tempo (min)</p>
+                        <p class="text-2xl font-bold text-blue-600" th:text="${corrida.tempoLimite / 60}"></p>
+                    </div>
+                </div>
+
+                <!-- Botões -->
+                <div class="flex gap-3">
+                    <a th:href="@{/corridas/{id}(id=${corrida.id})}" 
+                       class="flex-1 bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded text-center transition">
+                        📋 Detalhes
+                    </a>
+                    <a th:href="@{/corridas/iniciar/{id}(id=${corrida.id})}" 
+                       class="flex-1 bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded text-center transition">
+                        🚀 Jogar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12 py-6">
+        <div class="max-w-7xl mx-auto text-center text-gray-600">
+            <p>&copy; 2026 Sistema de Perguntas - IFPB. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

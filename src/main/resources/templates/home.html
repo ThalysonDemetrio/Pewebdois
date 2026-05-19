@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Sistema de Perguntas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-blue-600">Sistema de Perguntas</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700" th:text="'Bem-vindo, ' + ${name}"></span>
+                <span th:if="${username == 'admin'}" class="bg-red-600 text-white px-3 py-1 rounded text-xs font-bold">👨‍💼 ADMIN</span>
+                <a th:if="${username == 'admin'}" href="/admin/dashboard" class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                    🔧 Admin Dashboard
+                </a>
+                <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                    Sair
+                </a>
+            </div>
+        </nav>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Boas-vindas -->
+        <div class="bg-white rounded-lg shadow-md p-8 mb-8">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2" th:text="'Olá, ' + ${name} + '! 👋'"></h2>
+                    <p class="text-gray-600 text-lg">
+                        Bem-vindo ao Sistema de Perguntas. Seu login foi realizado com sucesso.
+                    </p>
+                </div>
+                <div class="text-6xl">📚</div>
+            </div>
+        </div>
+
+        <!-- Cards de Funcionalidades -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card: CORRIDAS (Destaque Principal) -->
+            <div class="md:col-span-1 bg-gradient-to-br from-red-400 to-red-600 rounded-lg shadow-md p-6 hover:shadow-lg transition text-white">
+                <div class="text-4xl mb-4">🏃</div>
+                <h3 class="text-xl font-bold mb-2">Corridas</h3>
+                <p class="text-red-100 mb-4">Teste seus conhecimentos competindo em corridas contra o relógio!</p>
+                <a href="/corridas" class="w-full bg-white text-red-600 hover:bg-red-50 font-semibold py-2 px-4 rounded transition block text-center">
+                    ⚡ Ver Corridas
+                </a>
+            </div>
+
+            <!-- Card: Fazer Pergunta -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+                <div class="text-4xl mb-4">🏆</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Ranking Global</h3>
+                <p class="text-gray-600 mb-4">Veja os melhores jogadores de todo o sistema.</p>
+                <a href="/ranking/global" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-2 px-4 rounded transition block text-center">
+                    Ver Ranking
+                </a>
+            </div>
+
+            <!-- Card: Responder Perguntas -->
+            <div class="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition">
+                <div class="text-4xl mb-4">📊</div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Meu Histórico</h3>
+                <p class="text-gray-600 mb-4">Acompanhe seu desempenho e histório de tentativas.</p>
+                <a href="/ranking/meu-historico" class="w-full bg-purple-500 hover:bg-purple-600 text-white font-semibold py-2 px-4 rounded transition block text-center">
+                    Ver Histórico
+                </a>
+            </div>
+
+            <!-- Card: Admin Dashboard (Apenas Admin) -->
+            <div th:if="${username == 'admin'}" class="bg-gradient-to-br from-red-500 to-red-700 rounded-lg shadow-md p-6 hover:shadow-lg transition text-white">
+                <div class="text-4xl mb-4">🔧</div>
+                <h3 class="text-xl font-bold mb-2">Painel Admin</h3>
+                <p class="text-red-100 mb-4">Gerenciar usuários, corridas, perguntas e visualizar relatórios.</p>
+                <a href="/admin/dashboard" class="w-full bg-white text-red-600 hover:bg-red-50 font-semibold py-2 px-4 rounded transition block text-center">
+                    ⚙️ Acessar Dashboard
+                </a>
+            </div>
+        </div>
+
+        <!-- Info da Sessão (Desenvolvimento) -->
+        <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+            <h3 class="text-lg font-bold text-blue-800 mb-2">📊 Informações da Sessão (Desenvolvimento)</h3>
+            <div class="text-sm text-blue-700 space-y-1">
+                <p><strong>Nome:</strong> <span th:text="${name}"></span></p>
+                <p><strong>Usuário:</strong> <span th:text="${username}"></span></p>
+                <p><strong>Data/Hora:</strong> <span th:text="${#temporals.format(new java.time.LocalDateTime.now(), 'dd/MM/yyyy HH:mm:ss')}"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12 py-6">
+        <div class="max-w-7xl mx-auto text-center text-gray-600">
+            <p>&copy; 2026 Sistema de Perguntas - IFPB. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

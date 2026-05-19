@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <!-- Navbar -->
+    <nav class="bg-gradient-to-r from-red-600 to-red-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">📊 Relatórios de Desempenho</h1>
+            <div class="flex items-center space-x-4">
+                <a href="/admin/dashboard" class="hover:bg-red-700 px-4 py-2 rounded transition">
+                    ← Dashboard
+                </a>
+                <a href="/logout" class="bg-red-900 hover:bg-red-950 px-4 py-2 rounded transition">
+                    Sair
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Info -->
+        <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6 rounded">
+            <p class="text-blue-800">Análise de desempenho dos usuários em cada corrida.</p>
+        </div>
+
+        <!-- Cards de Estadísticas por Corrida -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div th:each="entry : ${estatisticas.entrySet()}" 
+                 class="bg-white rounded-lg shadow p-6 border-t-4 border-blue-500">
+                <h3 class="text-xl font-bold text-gray-800 mb-4" th:text="${entry.value.get('titulo')}"></h3>
+                
+                <div class="space-y-3">
+                    <!-- Tentativas -->
+                    <div class="flex justify-between items-center pb-3 border-b">
+                        <span class="text-gray-600"><strong>Total de Tentativas:</strong></span>
+                        <span class="text-2xl font-bold text-blue-600" th:text="${entry.value.get('tentativas')}"></span>
+                    </div>
+                    
+                    <!-- Passou -->
+                    <div class="flex justify-between items-center pb-3 border-b">
+                        <span class="text-gray-600"><strong>Tentativas Passadas:</strong></span>
+                        <span class="text-2xl font-bold text-green-600" th:text="${entry.value.get('passou')}"></span>
+                    </div>
+                    
+                    <!-- Taxa de Aprovação -->
+                    <div class="flex justify-between items-center pb-3 border-b">
+                        <span class="text-gray-600"><strong>Taxa de Aprovação:</strong></span>
+                        <span class="text-2xl font-bold text-purple-600" th:text="${entry.value.get('taxaAprovacao')} + '%'"></span>
+                    </div>
+                    
+                    <!-- Pontuação Média -->
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600"><strong>Pontuação Média:</strong></span>
+                        <span class="text-2xl font-bold text-orange-600" th:text="${entry.value.get('pontuacaoMedia')}"></span>
+                    </div>
+                </div>
+                
+                <!-- Barra de Progresso -->
+                <div class="mt-4 bg-gray-200 rounded-full h-2">
+                    <div class="bg-gradient-to-r from-green-400 to-blue-500 h-2 rounded-full"
+                         th:style="'width: ' + ${entry.value.get('taxaAprovacao')} + '%;'"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sem dados -->
+        <div th:if="${#maps.isEmpty(estatisticas)}" class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded mt-6">
+            <p class="text-yellow-800">Nenhum dado de relatório disponível ainda.</p>
+        </div>
+
+        <!-- Voltar -->
+        <div class="mt-8">
+            <a href="/admin/dashboard" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-2 px-6 rounded transition">
+                ← Voltar ao Dashboard
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Gerenciar Corridas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-blue-600">
+                    <a href="/home">Sistema de Perguntas</a>
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-gray-700 font-semibold">🔧 Admin</span>
+                <span class="text-gray-700" th:text="'Bem-vindo, ' + ${session.name}"></span>
+                <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                    Sair
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <nav class="flex text-gray-600">
+                <a href="/home" class="hover:text-blue-600">Home</a>
+                <span class="mx-2">/</span>
+                <span class="text-gray-800 font-semibold">Admin - Corridas</span>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Mensagem de Sucesso -->
+        <div th:if="${sucesso}" class="mb-4 bg-green-50 border border-green-200 rounded-lg p-4">
+            <p class="text-green-600 font-medium" th:text="${sucesso}"></p>
+        </div>
+
+        <!-- Cabeçalho de Actions -->
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-800">🏃 Gerenciar Corridas</h2>
+            <a href="/admin/corridas/nova" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition">
+                ➕ Nova Corrida
+            </a>
+        </div>
+
+        <!-- Tabela de Corridas -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gray-100 border-b">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">ID</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Título</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Perguntas</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Tempo (min)</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Status</th>
+                        <th class="px-6 py-3 text-left text-sm font-semibold text-gray-700">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="corrida : ${corridas}" class="border-b hover:bg-gray-50">
+                        <td class="px-6 py-4 text-sm text-gray-900" th:text="${corrida.id}"></td>
+                        <td class="px-6 py-4 text-sm font-medium text-gray-900" th:text="${corrida.titulo}"></td>
+                        <td class="px-6 py-4 text-sm text-gray-600" th:text="${corrida.totalPerguntas}"></td>
+                        <td class="px-6 py-4 text-sm text-gray-600" th:text="${corrida.tempoLimite / 60}"></td>
+                        <td class="px-6 py-4 text-sm">
+                            <span th:if="${corrida.ativa}" class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                ✓ Ativa
+                            </span>
+                            <span th:unless="${corrida.ativa}" class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-xs font-semibold">
+                                ✗ Inativa
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-sm">
+                            <div class="flex gap-2">
+                                <!-- Editar -->
+                                <a th:href="@{/admin/corridas/{id}/editar(id=${corrida.id})}" 
+                                   class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs font-semibold transition">
+                                    ✏️ Edit
+                                </a>
+
+                                <!-- Ativar/Desativar -->
+                                <form th:if="${corrida.ativa}" 
+                                      th:action="@{/admin/corridas/{id}/desativar(id=${corrida.id})}" 
+                                      method="post" style="display: inline;">
+                                    <button type="submit" class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-xs font-semibold transition">
+                                        ⊘ Desativar
+                                    </button>
+                                </form>
+                                <form th:unless="${corrida.ativa}" 
+                                      th:action="@{/admin/corridas/{id}/ativar(id=${corrida.id})}" 
+                                      method="post" style="display: inline;">
+                                    <button type="submit" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded text-xs font-semibold transition">
+                                        ✓ Ativar
+                                    </button>
+                                </form>
+
+                                <!-- Deletar -->
+                                <form th:action="@{/admin/corridas/{id}/deletar(id=${corrida.id})}" 
+                                      method="post" 
+                                      onsubmit="return confirm('Tem certeza? Isso não pode ser desfeito.')" 
+                                      style="display: inline;">
+                                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs font-semibold transition">
+                                        🗑️ Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Sem dados -->
+            <div th:if="${#lists.isEmpty(corridas)}" class="p-8 text-center text-gray-600">
+                <p class="text-lg">📭 Nenhuma corrida cadastrada.</p>
+                <a href="/admin/corridas/nova" class="text-blue-600 hover:text-blue-800 font-semibold mt-2 inline-block">
+                    Criar primeira corrida →
+                </a>
+            </div>
+        </div>
+
+        <!-- Botão de Voltar -->
+        <div class="mt-8">
+            <a href="/home" class="text-blue-600 hover:text-blue-800 font-semibold">
+                ← Voltar para Home
+            </a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12 py-6">
+        <div class="max-w-7xl mx-auto text-center text-gray-600">
+            <p>&copy; 2026 Sistema de Perguntas - IFPB. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

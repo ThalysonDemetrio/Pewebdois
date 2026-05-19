@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ranking Global - Sistema de Perguntas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold text-blue-600">
+                    <a href="/home">🏁 Sistema de Corridas</a>
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="/ranking/meu-historico" class="text-blue-600 hover:text-blue-800 font-semibold">
+                    📊 Meu Histórico
+                </a>
+                <a href="/corridas" class="text-gray-600 hover:text-blue-600 font-semibold">
+                    🏃 Corridas
+                </a>
+                <a href="/logout" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 rounded-lg transition">
+                    Sair
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Cabeçalho -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">🏆 Ranking Global</h1>
+            <p class="text-gray-600 text-lg">Os melhores jogadores de todo o sistema</p>
+        </div>
+
+        <!-- Sem resultados -->
+        <div th:if="${#lists.isEmpty(topPlayers)}" class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded mb-8">
+            <p class="text-yellow-800">
+                Nenhum resultado disponível ainda. Be o primeiro a passar em uma corrida!
+            </p>
+        </div>
+
+        <!-- Tabela de Ranking -->
+        <div th:unless="${#lists.isEmpty(topPlayers)}" class="bg-white rounded-lg shadow-lg overflow-hidden">
+            <table class="w-full">
+                <thead class="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                    <tr>
+                        <th class="px-6 py-4 text-left font-bold">Posição</th>
+                        <th class="px-6 py-4 text-left font-bold">Jogador</th>
+                        <th class="px-6 py-4 text-left font-bold">Corrida</th>
+                        <th class="px-6 py-4 text-center font-bold">Pontuação</th>
+                        <th class="px-6 py-4 text-center font-bold">Acerto %</th>
+                        <th class="px-6 py-4 text-center font-bold">Tempo</th>
+                        <th class="px-6 py-4 text-left font-bold">Data</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="resultado, iterStat : ${topPlayers}" 
+                        th:classappend="${iterStat.index < 3} ? 'bg-yellow-50' : 'hover:bg-gray-50'">
+                        <td class="px-6 py-4 font-bold">
+                            <span th:if="${iterStat.index == 0}" class="text-2xl">🥇</span>
+                            <span th:if="${iterStat.index == 1}" class="text-2xl">🥈</span>
+                            <span th:if="${iterStat.index == 2}" class="text-2xl">🥉</span>
+                            <span th:if="${iterStat.index >= 3}" class="text-lg text-gray-600" th:text="${iterStat.count}"></span>
+                        </td>
+                        <td class="px-6 py-4 font-semibold text-gray-800" th:text="${resultado.usuario.nome}"></td>
+                        <td class="px-6 py-4 text-gray-700" th:text="${resultado.corrida.titulo}"></td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full font-bold" th:text="${resultado.pontuacao}"></span>
+                        </td>
+                        <td class="px-6 py-4 text-center">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full font-bold" 
+                                  th:text="${resultado.percentualAcerto} + '%'"></span>
+                        </td>
+                        <td class="px-6 py-4 text-center text-gray-600" th:text="${resultado.tempoDispendido} + 's'"></td>
+                        <td class="px-6 py-4 text-sm text-gray-500" 
+                            th:text="${#temporals.format(resultado.dataTentativa, 'dd/MM/yyyy HH:mm')}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Botões de Navegação -->
+        <div class="mt-8 flex gap-4">
+            <a href="/corridas" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                ← Voltar às Corridas
+            </a>
+            <a href="/home" class="bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition">
+                🏠 Home
+            </a>
+        </div>
+    </div>
+</body>
+</html>
